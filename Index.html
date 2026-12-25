@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Dhanalaxmi Textile — Sirwar</title>
+  <style>
+    :root { --bg:#f7f8fa; --card:#fff; --ink:#15181c; --muted:#5b6470; --accent:#166534; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:system-ui,-apple-system,sans-serif; background:var(--bg); color:var(--ink); }
+    header { background:#111827; color:#fff; padding:20px; }
+    .wrap { max-width:1040px; margin:0 auto; padding:16px; }
+    .top { display:flex; flex-wrap:wrap; gap:12px; align-items:center; justify-content:space-between; }
+    .actions { display:flex; gap:10px; flex-wrap:wrap; }
+    .actions a { color:#fff; text-decoration:none; padding:10px 14px; border-radius:8px; font-weight:600; display:inline-block; }
+    .call { background:#2563eb; }
+    .wa { background:var(--accent); }
+    .search { width:100%; padding:12px 14px; border:1px solid #d1d5db; border-radius:10px; font-size:16px; margin:16px 0 10px; background:#fff; }
+    .cats { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:16px; }
+    .cat-btn { border:1px solid #d1d5db; background:#fff; color:var(--ink); padding:7px 12px; border-radius:999px; font-size:13px; cursor:pointer; }
+    .cat-btn.active { background:#111827; color:#fff; border-color:#111827; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(210px,1fr)); gap:14px; }
+    .card { background:var(--card); border-radius:12px; overflow:hidden; box-shadow:0 1px 4px rgba(0,0,0,.08); display:flex; flex-direction:column; }
+    .card img { width:100%; aspect-ratio:4/3; object-fit:cover; display:block; background:#e5e7eb; }
+    .meta { padding:10px 12px; display:flex; flex-direction:column; gap:8px; flex:1; justify-content:space-between; }
+    .title { font-weight:600; font-size:14px; }
+    .cat-tag { font-size:12px; color:var(--muted); }
+    .order { text-align:center; background:var(--accent); color:#fff; text-decoration:none; padding:8px; border-radius:8px; font-size:13px; font-weight:600; }
+    .empty { grid-column:1/-1; padding:24px; text-align:center; color:var(--muted); background:#fff; border-radius:12px; }
+    footer { margin-top:28px; padding:18px; text-align:center; color:var(--muted); font-size:14px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap top">
+      <div>
+        <h1 style="margin:0;font-size:22px;">Dhanalaxmi Textile</h1>
+        <div style="opacity:.85;font-size:14px;">Near bus stand, Sirwar, Karnataka, 584129</div>
+      </div>
+      <div class="actions">
+        <a class="call" href="tel:6363561872">Call Now</a>
+        <a class="wa" href="https://wa.me/916363561872?text=Hello%20Dhanalaxmi%20Textile%2C%20I%20would%20like%20to%20enquire." target="_blank" rel="noopener">WhatsApp</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <input id="search" class="search" type="search" placeholder="Search clothing or fabric (e.g., Saree, Suiting, Kids Wear)..." />
+    <div id="cats" class="cats"></div>
+    <div id="gallery" class="grid"></div>
+  </main>
+
+  <footer>
+    Dhanalaxmi Textile &middot; Near bus stand, Sirwar, Karnataka, 584129 &middot; 6363561872
+  </footer>
+
+  <script>
+    const PHONE = "916363561872";
+    const CATEGORIES = ["All", "Fabrics", "Menswear", "Womenswear", "Kidswear", "Home & Bath"];
+
+    // Replace img URLs with your own hosted photo links when ready (e.g., "./images/saree.webp")
+    const ITEMS = [
+      { name: "Shirting", category: "Fabrics", img: "" },
+      { name: "Suiting", category: "Fabrics", img: "" },
+      { name: "Kids Wear", category: "Kidswear", img: "" },
+      { name: "Mens Wear", category: "Menswear", img: "" },
+      { name: "Ladies Wear", category: "Womenswear", img: "" },
+      { name: "Banyan / Vest", category: "Menswear", img: "" },
+      { name: "Briefs / Chaddi", category: "Menswear", img: "" },
+      { name: "Underwear", category: "Menswear", img: "" },
+      { name: "Suit", category: "Womenswear", img: "" },
+      { name: "Scarf", category: "Womenswear", img: "" },
+      { name: "Pant Shirt", category: "Menswear", img: "" },
+      { name: "Shorts & Shirt Set", category: "Kidswear", img: "" },
+      { name: "Top", category: "Womenswear", img: "" },
+      { name: "Chudidar", category: "Womenswear", img: "" },
+      { name: "Palazzo Dress", category: "Womenswear", img: "" },
+      { name: "Night Dress", category: "Womenswear", img: "" },
+      { name: "Baggy Pant", category: "Menswear", img: "" },
+      { name: "Night Pant", category: "Menswear", img: "" },
+      { name: "T-Shirt", category: "Menswear", img: "" },
+      { name: "Fancy Dress", category: "Kidswear", img: "" },
+      { name: "Blouse", category: "Womenswear", img: "" },
+      { name: "Saree", category: "Womenswear", img: "" },
+      { name: "Large Saree", category: "Womenswear", img: "" },
+      { name: "Fancy Saree", category: "Womenswear", img: "" },
+      { name: "Curtains", category: "Home & Bath", img: "" },
+      { name: "Bedsheets", category: "Home & Bath", img: "" },
+      { name: "Dhoti", category: "Menswear", img: "" },
+      { name: "Blankets", category: "Home & Bath", img: "" },
+      { name: "Towels", category: "Home & Bath", img: "" }
+    ];
+
+    const gallery = document.getElementById("gallery");
+    const search = document.getElementById("search");
+    const catsEl = document.getElementById("cats");
+    let activeCategory = "All";
+
+    function makePlaceholder(label) {
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="450"><rect width="100%" height="100%" fill="#e5e7eb"/><text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="#374151" font-family="sans-serif" font-size="28">${label}</text></svg>`;
+      return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+    }
+
+    function renderCategories() {
+      catsEl.innerHTML = CATEGORIES.map((c) =>
+        `<button type="button" class="cat-btn ${c === activeCategory ? "active" : ""}" data-cat="${c}">${c}</button>`
+      ).join("");
+    }
+
+    function render() {
+      const q = search.value.trim().toLowerCase();
+      const filtered = ITEMS.filter((item) => {
+        const matchCat = activeCategory === "All" || item.category === activeCategory;
+        const matchText = !q || item.name.toLowerCase().includes(q) || item.category.toLowerCase().includes(q);
+        return matchCat && matchText;
+      });
+
+      if (!filtered.length) {
+        gallery.innerHTML = '<div class="empty">No matching items found.</div>';
+        return;
+      }
+
+      gallery.innerHTML = filtered.map((item) => {
+        const src = item.img || makePlaceholder(item.name);
+        const msg = encodeURIComponent(`Hello Dhanalaxmi Textile, please share price and availability for ${item.name}.`);
+        return `
+          <article class="card">
+            <img src="${src}" alt="${item.name}" loading="lazy" decoding="async" />
+            <div class="meta">
+              <div>
+                <div class="title">${item.name}</div>
+                <div class="cat-tag">${item.category}</div>
+              </div>
+              <a class="order" href="https://wa.me/${PHONE}?text=${msg}" target="_blank" rel="noopener">Enquire on WhatsApp</a>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    catsEl.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-cat]");
+      if (!btn) return;
+      activeCategory = btn.dataset.cat;
+      renderCategories();
+      render();
+    });
+
+    let timer;
+    search.addEventListener("input", () => {
+      clearTimeout(timer);
+      timer = setTimeout(render, 200);
+    });
+
+    renderCategories();
+    render();
+  </script>
+</body>
+</html>
